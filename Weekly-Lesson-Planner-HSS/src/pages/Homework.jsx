@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import Linkify from 'linkify-react';
+import LessonPlannerTable from '../Components/LessonPlannerTable';
 
 //import { ExportAsExcel, ExportAsPdf, CopyToClipboard, CopyTextToClipboard, PrintDocument, ExcelToJsonConverter, FileUpload} from 'react-export-table-to-excel';
 const Homework = () => {
@@ -206,39 +206,7 @@ const Homework = () => {
                 <h2>HSS Homework Activities</h2>
             </div>
           
-            <table border="1" cellPadding="10" style={{width: '100%', textAlign: 'left'}}>
-                <thead>
-                    <tr>
-                        <th>General Activity:</th>
-                        <th>Specific Activity:</th>
-                        <th>TG/TE Pages:</th>
-                        <th>Focus Details:</th>
-                        <th>Reminders/Routines Links:</th>
-                        <th>Bloom's Tax Level:</th>
-                        <th>Directed Lesson Phase:</th>
-                        <th>Notes/Comments:</th>
-                    </tr>
-                </thead>
-                <tbody>
-                {/*Line: 177 This attribute is the unique identifier--equivalent to a table id.*/}
-                {/*Line: 180 This is where the identifier is placed on the table field/column.*/}
-                    {tableData.map((row) => (
-                        <tr key={row.specific_activity}>
-                            <td>{row.general_activity}</td>
-                            <td><strong>{row.specific_activity}</strong></td>
-                            <td>{row.tgpages}</td><td>{row.focus}</td>
-                            <td>
-                                <Linkify options={{ target:"_blank"}}>
-                                    {row.remindersroutines}
-                                </Linkify>                                
-                            </td>
-                            <td>{row.bloomstaxlevel}</td>
-                            <td>{row.directedlessonphase}</td>
-                            <td>{row.notescomments}</td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
+            <LessonPlannerTable tableData={tableData} />
             <button className="btn" type="button" onClick={handleClearTable}>Clear Table Data</button>
             {/* Below is where I'm having issues with this Project--rendering it on a table or excel spreadsheet: */}
             {/*<ExportAsExcel data={tableData} headers={["General Activities", "Specific Activities", "TE Pages", "Focus", "Routines/Reminders", "Blooms Taxonomy Level", "Directed-Lesson Phase", "Notes/Comments"]}>
